@@ -95,7 +95,7 @@ export function reviewCatalogue(input:unknown, noticesValue:unknown, packets:Buf
   const table=new Map(notices.map(n=>[n.image,n]));
   const products=inventory.products.map(product=>decide(product,table));
   const source=fingerprint([catalogue,notices,inventory.checksums]);
-  return { collection:catalogue.collection,source,duplicates:inventory.copies,
+  return { catalogue, collection:catalogue.collection,source,duplicates:inventory.copies,
     products,orphaned,ready:products.filter(x=>x.result==='ready').map(x=>x.id) };
 }
 

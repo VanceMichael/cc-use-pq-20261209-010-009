@@ -2,7 +2,7 @@ import { checkKey, checkNumber, EvidenceError } from '../media/bytes.js';
 import { array, fingerprint, object, once } from './catalogue.js';
 import { type Card, type Review } from './decision.js';
 
-interface Rule {
+export interface ChannelRule {
   outlet:string;
   permitsRender:boolean;
   heroLimit:number;
@@ -10,7 +10,7 @@ interface Rule {
   products:string[];
 }
 
-function readRule(value:unknown):Rule {
+export function readChannelRule(value:unknown):ChannelRule {
   const record=object(value,'display channel');
   if (typeof record.permitsRender!=='boolean' || typeof record.needsDetail!=='boolean') {
     throw new EvidenceError('input','display channel needs rendering and detail policies');
@@ -29,7 +29,7 @@ function evidence(image:Card) {
 }
 
 export function arrangeShelf(report:Review,input:unknown) {
-  const rule=readRule(input);
+  const rule=readChannelRule(input);
   const requested=rule.products.length ? rule.products : report.products.map(p=>p.id);
   const products=new Map(report.products.map(product=>[product.id,product]));
   const decisions=[];
